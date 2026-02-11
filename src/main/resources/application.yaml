@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: demo
+  
+  # Конфигурация для работы с локальной LLM через Ollama
+  ai:
+    openai:
+      # Ollama предоставляет OpenAI-совместимый API
+      # API ключ не требуется для локального Ollama, но можно указать любое значение
+      api-key: ${OPENAI_API_KEY:ollama}
+      # URL локального Ollama сервера
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          # Название модели должно соответствовать модели, загруженной в Ollama
+          # Например: llama3.2, mistral, deepseek-r1 и т.д.
+          # Для загрузки модели выполните: docker exec -it ollama ollama pull llama3.2
+          model: ${OLLAMA_MODEL:llama3.2}
+          temperature: 0.7
+          max-tokens: 1000
+
+# Настройки логирования
+logging:
+  level:
+    ru.cvrsxd.demo: INFO
+    org.telegram.telegrambots: DEBUG
+    org.springframework.ai: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+telegram:
+  bot:
+    username: ${TELEGRAM_BOT_USERNAME:cvrsxdMcpDemoBot}
+    token: ${TELEGRAM_BOT_TOKEN:8498009052:AAH45Qpptne6GtGj3MD_Q3koMBbFzp-cT7w}
+
+integration:
+  backend:
+    url: ${BACKEND_BASE_URL:http://localhost:8080}
+    secret: ${TG_BOT_SECRET:}
+    secret-header-name: ${TG_BOT_SECRET_HEADER_NAME:X-REQUEST-SECRET-HEADER}
+    user-id-header-name: ${TG_BOT_USER_ID_HEADER_NAME:X-REQUEST-USER-ID-HEADER}
+
+server:
+  port: 8090
